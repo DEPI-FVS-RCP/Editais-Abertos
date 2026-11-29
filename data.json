@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-12",
+  "updated_at": "2026-11-29",
   "sources": {
     "FAPEAM": {
       "name": "FAPEAM — Editais Abertos",
@@ -11,6 +11,14 @@
     }
   },
   "items": [
+    {
+      "source_system": "FAPEAM",
+      "title": "DIRETRIZES ESPECÍFICAS DA FAPEAM - CHAMADA CONFAP PARA APOIO COMPLEMENTAR ÀS REDES DOUTORAIS MARIE SKŁODOWSKA-CURIE 2026(MSCA DOCTORAL NETWORKS 2026) – MSCA DN 2026",
+      "url": "https://www.fapeam.am.gov.br/editais/diretrizes-especificas-da-fapeam-6/",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-07-30"
+    },
     {
       "source_system": "FAPEAM",
       "title": "DIRETRIZES ESPECÍFICAS DA FAPEAM - CHAMADA TRANSNACIONAL CONJUNTA TRAJETÓRIAS PARA AS FLORESTAS: CONSTRUINDO CONHECIMENTO E SOLUÇÕES PARA FLORESTAS RESILIENTES E UM FUTURO SUSTENTÁVEL DE BASE FLORESTAL - “CHAMADA FOREST 2026”",
@@ -42,6 +50,22 @@
       "area": "Geral",
       "type": "Chamada Pública",
       "date": "2026-12-11"
+    },
+    {
+      "source_system": "CNPq",
+      "title": "Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência, na educação e na sociedade brasileiras",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-03-01"
+    },
+    {
+      "source_system": "CNPq",
+      "title": "CHAMADA CNPq N° 38/2026 - CIÊNCIA, TECNOLOGIA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONTRA AS MULHERES NO BRASIL",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-03-02"
     },
     {
       "source_system": "CNPq",
