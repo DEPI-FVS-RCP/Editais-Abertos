@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-14",
   "sources": {
     "FAPEAM": {
       "name": "FAPEAM — Editais Abertos",
@@ -29,11 +29,11 @@
     },
     {
       "source_system": "CNPq",
-      "title": "Chamada Pública CNPq/Petrobras N° 31/2026 - Projeto InspirAÇÃO",
+      "title": "Chamada Pública CNPq/Petrobras nº 31/2026 - Projeto InspirAÇÃO",
       "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-31-2026/chamada-publica-cnpq-N-31-2026",
       "area": "Geral",
       "type": "Chamada Pública",
-      "date": "2026-12-08"
+      "date": "2027-01-15"
     },
     {
       "source_system": "CNPq",
@@ -45,19 +45,19 @@
     },
     {
       "source_system": "CNPq",
-      "title": "Chamada Pública CNPq/CAPES Nº 30/2026 – Programa de Mestrado e Doutorado Acadêmico para Inovação – MAI/DAI",
-      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-30-2026/chamada-publica-cnpq-N-30-2026",
-      "area": "Geral",
-      "type": "Chamada Pública",
-      "date": "2026-12-11"
-    },
-    {
-      "source_system": "CNPq",
       "title": "Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência, na educação e na sociedade brasileiras",
       "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026",
       "area": "Geral",
       "type": "Chamada Pública",
       "date": "2027-03-01"
+    },
+    {
+      "source_system": "CNPq",
+      "title": "Chamada Pública CNPq/Embrapii nº 39/2026 - Programa de Mestrado e Doutorado para Inovação (MAI/DAI) CNPq/Embrapii",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-39-2026/chamada-publica-cnpq-N-39-2026",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-02-12"
     },
     {
       "source_system": "CNPq",
@@ -77,11 +77,11 @@
     },
     {
       "source_system": "CNPq",
-      "title": "Chamada CNPq Nº 34/2026 - Auxílio à Promoção de Eventos Científicos, Tecnológicos e/ou de Inovação - ARC",
-      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-34-2026/chamada-publica-cnpq-N-34-2026",
+      "title": "Chamada CNPq/MCTI/FNDCT - CT-HIDRO Nº 27/2026 – Vulnerabilidades em Eventos Climáticos Extremos",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026",
       "area": "Geral",
       "type": "Chamada Pública",
-      "date": "2026-12-04"
+      "date": "2027-02-01"
     },
     {
       "source_system": "CNPq",
