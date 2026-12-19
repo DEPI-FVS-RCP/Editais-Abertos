@@ -25,7 +25,7 @@
 
     /* Textura institucional discreta, no mesmo espírito visual do FAROL DEPI/FVS-RCP */
     body::before{
-      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       background-repeat:repeat;background-size:440px 440px;opacity:.04;
       background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='none' stroke='%2316312c' stroke-width='0.5'%3E%3Cline x1='50' y1='70' x2='95' y2='55'/%3E%3Cline x1='95' y1='55' x2='120' y2='100'/%3E%3Cline x1='120' y1='100' x2='70' y2='130'/%3E%3Cline x1='50' y1='70' x2='70' y2='130'/%3E%3Cline x1='330' y1='300' x2='380' y2='330'/%3E%3Cline x1='380' y1='330' x2='360' y2='380'/%3E%3Cline x1='330' y1='300' x2='360' y2='380'/%3E%3C/g%3E%3Cg fill='%2316312c'%3E%3Ccircle cx='50' cy='70' r='1.4'/%3E%3Ccircle cx='95' cy='55' r='1.4'/%3E%3Ccircle cx='120' cy='100' r='1.4'/%3E%3Ccircle cx='70' cy='130' r='1.4'/%3E%3Ccircle cx='330' cy='300' r='1.4'/%3E%3Ccircle cx='380' cy='330' r='1.4'/%3E%3Ccircle cx='360' cy='380' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
     }
@@ -45,7 +45,7 @@
     .topbar .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
     .chip{background:var(--brand-tint);color:var(--brand-dark);border:1px solid var(--border-subtle);padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
 
-    main{max-width:1100px;margin:22px auto;padding:0 16px;flex:1;width:100%;position:relative;z-index:1}
+    main{max-width:1100px;margin:22px auto 56px;padding:0 16px;flex:1;width:100%;position:relative;z-index:1}
     .panel{background:var(--card);border:1px solid var(--border-subtle);border-radius:var(--radius-panel);padding:24px 26px;box-shadow:var(--shadow-card)}
     @media(max-width:680px){.panel{padding:18px 16px}}
     .panel h1{margin:0 0 6px 0;font-size:21px;color:var(--ink);font-weight:700;letter-spacing:-0.015em}
@@ -138,11 +138,11 @@
     .error{margin-top:14px;padding:12px;border:1px dashed #d9a;border-radius:12px;background:#fff7f8;color:#7a2d39;font-size:14px}
     .empty{background:#fff;border:1px dashed var(--line);padding:14px;border-radius:14px;color:var(--muted)}
 
-    /* ===== Rodapé institucional (modelo de 4 colunas, igual ao painel FAROL) ===== */
+    /* ===== Rodapé institucional — CSS do modelo, sem alterar medida/cor/opacidade ===== */
     :root{--footer-green:#14532d;--footer-green-2:#0f3d21}
-    .site-footer{background:var(--footer-green);color:#fff;margin:60px 0 0;padding:0;border:0;position:relative;z-index:1;letter-spacing:normal;
+    .site-footer{background:var(--footer-green);color:#fff;margin:26px 0 0;padding:0;border:0;
       font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-    .footer-main{max-width:1560px;margin:0 auto;padding:34px 16px 28px;display:grid;
+    .footer-main{max-width:1560px;margin:0 auto;padding:34px 24px 28px;display:grid;
       grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:26px 34px}
     .footer-logos{display:inline-flex;align-items:center;gap:10px;margin-bottom:13px;
       background:#fff;border-radius:7px;padding:7px 11px}
@@ -155,30 +155,23 @@
       text-transform:uppercase;color:#fff;opacity:.68}
     .footer-col a,.footer-col span,.footer-acao{font-size:13px;line-height:1.35;color:#fff;
       opacity:.9;text-decoration:none}
-    .footer-col span a{opacity:1;color:#fff!important}  /* o JS das fontes põe cor inline .85; aqui iguala aos demais links */
     .footer-acao{border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:left;
-      font-family:inherit;font-size:13px;line-height:1.35;font-weight:400}
+      font:inherit;font-size:13px;font-weight:400}
     .footer-col a:hover,.footer-col a:focus-visible,
     .footer-acao:hover,.footer-acao:focus-visible{opacity:1;text-decoration:underline}
     .footer-base{background:var(--footer-green-2);border-top:1px solid rgba(255,255,255,.14)}
-    .footer-base-inner{max-width:1560px;margin:0 auto;padding:13px 16px;display:flex;
+    .footer-base-inner{max-width:1560px;margin:0 auto;padding:13px 24px;display:flex;
       align-items:center;justify-content:space-between;gap:10px 26px;flex-wrap:wrap}
     .footer-base p{margin:0;font-size:12.5px;line-height:1.5;color:#fff;opacity:.74}
-    .footer-base .footer-autoria-wrap{display:flex;align-items:center;gap:12px;flex:1 1 320px;justify-content:flex-end;text-align:right}
-    .footer-base .footer-autoria-texto{text-align:right;max-width:76ch;flex:0 1 auto}
-    .footer-base .caravela-sig{display:flex;flex-direction:column;align-items:center;opacity:.9;flex-shrink:0}
-    .footer-base .caravela-sig svg{width:34px;height:34px;display:block}
-    .footer-base .caravela-texto{font-size:9px;font-weight:700;letter-spacing:2px;line-height:1;margin-top:1px}
-    @media (max-width:900px){
-      .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
+    .footer-base .footer-autoria-texto{text-align:right;max-width:76ch;flex:1 1 320px}
+    .footer-marca{flex:0 0 auto;display:flex;align-items:center;opacity:.74}
+    .footer-marca img{height:30px;width:auto;display:block}
     @media (max-width:600px){
       .footer-main{grid-template-columns:1fr;gap:22px;padding:26px 14px 22px}
       .footer-base-inner{flex-direction:column;align-items:flex-start;padding:13px 14px}
-      .footer-base .footer-autoria-wrap{justify-content:flex-start;text-align:left;flex-wrap:wrap;flex:0 0 auto}
       .footer-base .footer-autoria-texto{text-align:left}
     }
-    @media print{.site-footer{display:none!important}}
+    @media print{.site-footer{display:none}}
   </style>
 </head>
 <body>
@@ -267,30 +260,30 @@
     </div>
   </main>
 
-  <!-- Rodapé institucional (modelo de 4 colunas) -->
+  <!-- Rodapé institucional (modelo fixo: só o conteúdo muda) -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
         <div class="footer-logos">
-          <img class="footer-logo" src="logo.png" alt="FVS-RCP" width="600" height="600" decoding="async" onerror="this.hidden=true">
-          <img class="footer-logo" src="logo_depi.png" alt="DEPI" width="501" height="501" decoding="async" onerror="this.hidden=true">
+          <img class="footer-logo" src="logo.png" alt="FVS-RCP" decoding="async" onerror="this.hidden=true">
+          <img class="footer-logo" src="logo_depi.png" alt="DEPI" decoding="async" onerror="this.hidden=true">
         </div>
         <p class="footer-name">FVS-RCP · DEPI</p>
         <p>Painel público de links dos editais abertos da FAPEAM e do CNPq, da Diretoria de Ensino, Pesquisa e Inovação.</p>
         <p class="footer-end">Av. Torquato Tapajós, 4.010 · Colônia Santo Antônio · CEP 69.093-018 · Manaus – AM</p>
       </div>
 
-      <nav class="footer-col" aria-labelledby="fc-painel">
-        <p class="footer-col-title" id="fc-painel">Painel</p>
+      <nav class="footer-col" aria-labelledby="fc-1">
+        <p class="footer-col-title" id="fc-1">Painel</p>
         <a href="#timelineWrap">Próximos prazos</a>
         <a href="#secFapeam">Editais FAPEAM</a>
         <a href="#secCnpq">Chamadas CNPq</a>
       </nav>
 
-      <nav class="footer-col" aria-labelledby="fc-dados">
-        <p class="footer-col-title" id="fc-dados">Fontes e dados</p>
-        <span id="footFonteFapeam">FAPEAM — Editais Abertos</span>
-        <span id="footFonteCnpq">CNPq — Chamadas Abertas</span>
+      <nav class="footer-col" aria-labelledby="fc-2">
+        <p class="footer-col-title" id="fc-2">Fontes e dados</p>
+        <a id="footFonteFapeam" href="https://www.fapeam.am.gov.br/editais/?aba=editais-abertos" target="_blank" rel="noopener noreferrer">FAPEAM — Editais Abertos</a>
+        <a id="footFonteCnpq" href="https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao" target="_blank" rel="noopener noreferrer">CNPq — Chamadas Abertas para Submissão</a>
         <a href="data.json">Dados (JSON)</a>
         <button type="button" class="footer-acao" data-footer-acao="ics">Baixar prazos (.ics)</button>
         <button type="button" class="footer-acao" data-footer-acao="print">Imprimir / PDF</button>
@@ -307,24 +300,8 @@
     <div class="footer-base">
       <div class="footer-base-inner">
         <p>FVS-RCP · DEPI · Painel Editais Abertos</p>
-        <div class="footer-autoria-wrap">
-          <p class="footer-autoria-texto">Produção técnica institucional concebida e desenvolvida pelo servidor Walter Oliva Pinto Filho Segundo – DEPI/FVS-RCP.</p>
-          <div class="caravela-sig" aria-hidden="true">
-            <svg viewBox="0 0 180 180" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M34 118 Q48 108 70 108 L118 108 Q132 108 144 114 Q134 126 116 132 L68 132 Q48 130 34 118 Z"/>
-              <path d="M42 114 Q86 110 136 116"/>
-              <path d="M34 118 Q28 112 30 106"/>
-              <path d="M144 114 Q148 118 146 124"/>
-              <line x1="94" y1="42" x2="94" y2="118"/>
-              <path d="M94 42 Q102 39 110 44 Q102 47 94 45"/>
-              <path d="M88 58 L48 66"/>
-              <path d="M90 56 Q56 70 40 112 Q72 112 96 104 Q96 80 90 56 Z"/>
-              <path d="M96 58 Q126 72 142 112 Q118 110 98 104 Q97 82 96 58 Z"/>
-              <path d="M28 140 Q52 146 78 142 Q104 138 132 142 Q144 144 154 140"/>
-            </svg>
-            <div class="caravela-texto">CARAVELA</div>
-          </div>
-        </div>
+        <p class="footer-autoria-texto">Produção técnica institucional concebida e desenvolvida pelo servidor Walter Oliva Pinto Filho Segundo – DEPI/FVS-RCP.</p>
+        <span class="footer-marca"><img src="caravela.svg" alt="" onerror="this.hidden=true"></span>
       </div>
     </div>
   </footer>
@@ -423,8 +400,9 @@
       // Popula links do rodapé a partir de SOURCES
       const fapeamSrc = SOURCES['FAPEAM'] || {};
       const cnpqSrc   = SOURCES['CNPq']   || {};
-      $('footFonteFapeam').innerHTML = makeLink(fapeamSrc.url, fapeamSrc.name || 'FAPEAM', 'color:rgba(255,255,255,.85)');
-      $('footFonteCnpq').innerHTML   = makeLink(cnpqSrc.url,   cnpqSrc.name   || 'CNPq',   'color:rgba(255,255,255,.85)');
+      // Os dois <a> já vêm no HTML com o destino oficial; aqui só se atualiza o href pelo data.json
+      if(/^https?:\/\//.test(fapeamSrc.url || '')) $('footFonteFapeam').href = fapeamSrc.url;
+      if(/^https?:\/\//.test(cnpqSrc.url || ''))   $('footFonteCnpq').href   = cnpqSrc.url;
 
       $('err').style.display = 'none';
       preencherFiltros();
