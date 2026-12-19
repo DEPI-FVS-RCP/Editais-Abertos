@@ -25,7 +25,7 @@
 
     /* Textura institucional discreta, no mesmo espírito visual do FAROL DEPI/FVS-RCP */
     body::before{
-      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
       background-repeat:repeat;background-size:440px 440px;opacity:.04;
       background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='none' stroke='%2316312c' stroke-width='0.5'%3E%3Cline x1='50' y1='70' x2='95' y2='55'/%3E%3Cline x1='95' y1='55' x2='120' y2='100'/%3E%3Cline x1='120' y1='100' x2='70' y2='130'/%3E%3Cline x1='50' y1='70' x2='70' y2='130'/%3E%3Cline x1='330' y1='300' x2='380' y2='330'/%3E%3Cline x1='380' y1='330' x2='360' y2='380'/%3E%3Cline x1='330' y1='300' x2='360' y2='380'/%3E%3C/g%3E%3Cg fill='%2316312c'%3E%3Ccircle cx='50' cy='70' r='1.4'/%3E%3Ccircle cx='95' cy='55' r='1.4'/%3E%3Ccircle cx='120' cy='100' r='1.4'/%3E%3Ccircle cx='70' cy='130' r='1.4'/%3E%3Ccircle cx='330' cy='300' r='1.4'/%3E%3Ccircle cx='380' cy='330' r='1.4'/%3E%3Ccircle cx='360' cy='380' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
     }
@@ -45,7 +45,7 @@
     .topbar .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
     .chip{background:var(--brand-tint);color:var(--brand-dark);border:1px solid var(--border-subtle);padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
 
-    main{max-width:1100px;margin:22px auto 56px;padding:0 16px;flex:1;width:100%;position:relative;z-index:1}
+    main{max-width:1100px;margin:22px auto;padding:0 16px;flex:1;width:100%;position:relative;z-index:1}
     .panel{background:var(--card);border:1px solid var(--border-subtle);border-radius:var(--radius-panel);padding:24px 26px;box-shadow:var(--shadow-card)}
     @media(max-width:680px){.panel{padding:18px 16px}}
     .panel h1{margin:0 0 6px 0;font-size:21px;color:var(--ink);font-weight:700;letter-spacing:-0.015em}
@@ -164,8 +164,6 @@
       align-items:center;justify-content:space-between;gap:10px 26px;flex-wrap:wrap}
     .footer-base p{margin:0;font-size:12.5px;line-height:1.5;color:#fff;opacity:.74}
     .footer-base .footer-autoria-texto{text-align:right;max-width:76ch;flex:1 1 320px}
-    .footer-marca{flex:0 0 auto;display:flex;align-items:center;opacity:.74}
-    .footer-marca img{height:30px;width:auto;display:block}
     @media (max-width:600px){
       .footer-main{grid-template-columns:1fr;gap:22px;padding:26px 14px 22px}
       .footer-base-inner{flex-direction:column;align-items:flex-start;padding:13px 14px}
@@ -242,7 +240,7 @@
       <div id="vencidosNote" class="hint" style="display:none;"></div>
       <div id="err" class="error" style="display:none;"></div>
 
-      <section class="section" id="secFapeam">
+      <section class="section">
         <div class="sectionHead">
           <h2>FAPEAM</h2>
           <div class="sectionMeta"><span class="pill">Fonte estadual</span><span class="pill" id="countFapeam">0 editais</span></div>
@@ -250,7 +248,7 @@
         <div class="cards" id="cardsFapeam"></div>
       </section>
 
-      <section class="section" id="secCnpq">
+      <section class="section">
         <div class="sectionHead">
           <h2>CNPq</h2>
           <div class="sectionMeta"><span class="pill">Fonte federal</span><span class="pill" id="countCnpq">0 editais</span></div>
@@ -265,8 +263,8 @@
     <div class="footer-main">
       <div class="footer-brand">
         <div class="footer-logos">
-          <img class="footer-logo" src="logo.png" alt="FVS-RCP" decoding="async" onerror="this.hidden=true">
-          <img class="footer-logo" src="logo_depi.png" alt="DEPI" decoding="async" onerror="this.hidden=true">
+          <img class="footer-logo" src="logo.png" alt="FVS-RCP" decoding="async">
+          <img class="footer-logo" src="logo_depi.png" alt="DEPI" decoding="async">
         </div>
         <p class="footer-name">FVS-RCP · DEPI</p>
         <p>Painel público de links dos editais abertos da FAPEAM e do CNPq, da Diretoria de Ensino, Pesquisa e Inovação.</p>
@@ -276,14 +274,14 @@
       <nav class="footer-col" aria-labelledby="fc-1">
         <p class="footer-col-title" id="fc-1">Painel</p>
         <a href="#timelineWrap">Próximos prazos</a>
-        <a href="#secFapeam">Editais FAPEAM</a>
-        <a href="#secCnpq">Chamadas CNPq</a>
+        <a href="#cardsFapeam">Editais FAPEAM</a>
+        <a href="#cardsCnpq">Chamadas CNPq</a>
       </nav>
 
       <nav class="footer-col" aria-labelledby="fc-2">
         <p class="footer-col-title" id="fc-2">Fontes e dados</p>
-        <a id="footFonteFapeam" href="https://www.fapeam.am.gov.br/editais/?aba=editais-abertos" target="_blank" rel="noopener noreferrer">FAPEAM — Editais Abertos</a>
-        <a id="footFonteCnpq" href="https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao" target="_blank" rel="noopener noreferrer">CNPq — Chamadas Abertas para Submissão</a>
+        <span id="footFonteFapeam">FAPEAM — Editais Abertos</span>
+        <span id="footFonteCnpq">CNPq — Chamadas Abertas para Submissão</span>
         <a href="data.json">Dados (JSON)</a>
         <button type="button" class="footer-acao" data-footer-acao="ics">Baixar prazos (.ics)</button>
         <button type="button" class="footer-acao" data-footer-acao="print">Imprimir / PDF</button>
@@ -301,7 +299,6 @@
       <div class="footer-base-inner">
         <p>FVS-RCP · DEPI · Painel Editais Abertos</p>
         <p class="footer-autoria-texto">Produção técnica institucional concebida e desenvolvida pelo servidor Walter Oliva Pinto Filho Segundo – DEPI/FVS-RCP.</p>
-        <span class="footer-marca"><img src="caravela.svg" alt="" onerror="this.hidden=true"></span>
       </div>
     </div>
   </footer>
@@ -400,9 +397,8 @@
       // Popula links do rodapé a partir de SOURCES
       const fapeamSrc = SOURCES['FAPEAM'] || {};
       const cnpqSrc   = SOURCES['CNPq']   || {};
-      // Os dois <a> já vêm no HTML com o destino oficial; aqui só se atualiza o href pelo data.json
-      if(/^https?:\/\//.test(fapeamSrc.url || '')) $('footFonteFapeam').href = fapeamSrc.url;
-      if(/^https?:\/\//.test(cnpqSrc.url || ''))   $('footFonteCnpq').href   = cnpqSrc.url;
+      $('footFonteFapeam').innerHTML = makeLink(fapeamSrc.url, fapeamSrc.name || 'FAPEAM', 'color:rgba(255,255,255,.85)');
+      $('footFonteCnpq').innerHTML   = makeLink(cnpqSrc.url,   cnpqSrc.name   || 'CNPq',   'color:rgba(255,255,255,.85)');
 
       $('err').style.display = 'none';
       preencherFiltros();
