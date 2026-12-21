@@ -98,6 +98,18 @@
     .card h3{margin:0 0 6px 0;font-size:15px;color:var(--ink);line-height:1.42;font-weight:600;letter-spacing:-0.005em}
     .link{color:var(--brand);overflow-wrap:break-word;word-break:break-word;text-decoration:none;font-size:12px}
     .link:hover{text-decoration:underline}
+    /* Botão discreto "copiar link" ao lado do link de cada edital */
+    .linkrow{display:flex;align-items:flex-start;gap:4px}
+    .linkrow .link{flex:1 1 auto;min-width:0}
+    .copy-link{flex:0 0 auto;width:26px;height:26px;margin:-4px -5px 0 0;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;opacity:.65;transition:background var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast)}
+    .copy-link:hover{background:var(--brand-tint);color:var(--brand);opacity:1}
+    .copy-link:focus-visible{outline:none;box-shadow:var(--focus-ring);opacity:1}
+    .copy-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .copy-link .ic-ok{display:none}
+    .copy-link.ok{background:var(--brand-tint);color:var(--brand);opacity:1}
+    .copy-link.ok .ic-copy{display:none}
+    .copy-link.ok .ic-ok{display:block}
+    @media print{.copy-link{display:none}}
     .card-date{font-size:13px;font-weight:600;color:var(--brand-dark);margin:4px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
     .card-date.nodate{color:var(--muted);font-weight:500}
     .urg{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0}
@@ -552,7 +564,10 @@
             </div>
             <h3>${escapeHtml(x.titulo)}</h3>
             ${prazoHtml}
-            <a class="link" href="${escapeAttr(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.url)}</a>
+            <div class="linkrow">
+              <a class="link" href="${escapeAttr(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.url)}</a>
+              ${x.url ? `<button type="button" class="copy-link" data-copy-url="${escapeHtml(x.url)}" title="Copiar link" aria-label="Copiar link do edital"><svg class="ic-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ''}
+            </div>
             ${x.data ? `<div><a class="agenda" href="${escapeHtml(agendaUrl(x))}" target="_blank" rel="noopener noreferrer">+ Adicionar ao Google Agenda</a></div>` : ''}
           </div>
         </div>
@@ -583,6 +598,29 @@
     }).catch(()=> alert('Não consegui copiar automaticamente. Selecione e copie manualmente.'));
   });
   $('btnPrint').addEventListener('click', ()=> window.print());
+
+  // ---- Botão "copiar link" de cada card (delegação: os cards são recriados a cada filtro) ----
+  function copiarTexto(txt){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+    return new Promise((ok, fail)=>{
+      const t = document.createElement('textarea');
+      t.value = txt; t.setAttribute('readonly',''); t.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(t); t.select();
+      let r = false; try{ r = document.execCommand('copy'); }catch(e){}
+      t.remove(); r ? ok() : fail();
+    });
+  }
+  ['cardsFapeam','cardsCnpq'].forEach(id=>{
+    $(id).addEventListener('click', (ev)=>{
+      const b = ev.target.closest('.copy-link');
+      if(!b) return;
+      copiarTexto(b.dataset.copyUrl || '').then(()=>{
+        b.classList.add('ok'); b.title = 'Link copiado!'; b.setAttribute('aria-label','Link copiado');
+        clearTimeout(b._t);
+        b._t = setTimeout(()=>{ b.classList.remove('ok'); b.title = 'Copiar link'; b.setAttribute('aria-label','Copiar link do edital'); }, 1500);
+      }).catch(()=> alert('Não consegui copiar automaticamente. Selecione e copie o link manualmente.'));
+    });
+  });
   $('btnClear').addEventListener('click', ()=>{
     $('q').value = '';
     $('fonte').value = '';
@@ -659,7 +697,9 @@
   });
   ['q','fonte','area','tipo','ord'].forEach(id=>{
     $(id).addEventListener('input', render);
-    $(id).addEventListener('change', render);
+    // No campo de busca o 'change' só dispara ao sair do campo e recriava os cards no meio do clique
+    // (o 1º clique em link/botão depois de digitar se perdia); o 'input' já atualiza a cada tecla.
+    if(id !== 'q') $(id).addEventListener('change', render);
   });
   // Atalhos do rodapé: reaproveitam os botões do painel (sem duplicar lógica)
   document.querySelectorAll('[data-footer-acao]').forEach(b => {
