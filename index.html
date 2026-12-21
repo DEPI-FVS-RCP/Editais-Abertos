@@ -172,6 +172,17 @@
        como já faz o main deste painel. */
     .site-footer{font:14px/1.45 var(--font-family-base);letter-spacing:normal;position:relative;z-index:1}
     .footer-acao{font-family:inherit}
+    /* Acréscimo DESTE painel (não existe no PAIC): assinatura CARAVELA no filete, logo após o texto de autoria.
+       As margens negativas mantêm a altura do filete idêntica à do PAIC; o traço herda o branco do rodapé. */
+    .footer-marca{display:inline-flex;align-items:center;gap:9px;margin:-6px 0;flex:0 0 auto;
+      color:#fff;opacity:.74}
+    .footer-marca svg{height:30px;width:auto;display:block;fill:none;stroke:currentColor;stroke-width:5;
+      stroke-linecap:round;stroke-linejoin:round}
+    .footer-marca span{font-size:11px;font-weight:600;letter-spacing:2.4px;line-height:1}
+    /* Com 3 itens no filete, a autoria encosta na marca (à direita) em vez de ficar no meio; no celular volta à esquerda. */
+    .footer-base .footer-autoria-texto{margin-left:auto}
+    /* Celular: autoria à esquerda e sem o flex-basis de 320px (em coluna ele abria ~250px vazios entre o texto e a marca). */
+    @media (max-width:600px){ .footer-base .footer-autoria-texto{margin-left:0;flex:0 1 auto} }
   </style>
 </head>
 <body>
@@ -301,6 +312,21 @@
       <div class="footer-base-inner">
         <p>FVS-RCP · DEPI · Painel Editais Abertos</p>
         <p class="footer-autoria-texto">Produção técnica institucional concebida e desenvolvida pelo servidor Walter Oliva Pinto Filho Segundo – DEPI/FVS-RCP.</p>
+        <span class="footer-marca">
+          <svg viewBox="25 38 132 109" aria-hidden="true" focusable="false">
+            <path d="M34 118 Q48 108 70 108 L118 108 Q132 108 144 114 Q134 126 116 132 L68 132 Q48 130 34 118 Z"/>
+            <path d="M42 114 Q86 110 136 116"/>
+            <path d="M34 118 Q28 112 30 106"/>
+            <path d="M144 114 Q148 118 146 124"/>
+            <line x1="94" y1="42" x2="94" y2="118"/>
+            <path d="M94 42 Q102 39 110 44 Q102 47 94 45"/>
+            <path d="M88 58 L48 66"/>
+            <path d="M90 56 Q56 70 40 112 Q72 112 96 104 Q96 80 90 56 Z"/>
+            <path d="M96 58 Q126 72 142 112 Q118 110 98 104 Q97 82 96 58 Z"/>
+            <path d="M28 140 Q52 146 78 142 Q104 138 132 142 Q144 144 154 140"/>
+          </svg>
+          <span>CARAVELA</span>
+        </span>
       </div>
     </div>
   </footer>
