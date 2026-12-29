@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-29",
   "sources": {
     "FAPEAM": {
       "name": "FAPEAM — Editais Abertos",
@@ -26,6 +26,14 @@
       "area": "Geral",
       "type": "Chamada Pública",
       "date": "2027-06-02"
+    },
+    {
+      "source_system": "CNPq",
+      "title": "Chamada CNPq nº 35/2026 - Desinformação Digital, Regulação e Responsabilização Social de Plataformas Digitais e Mercado Publicitário",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-35-2026/chamada-publica-cnpq-N-35-2026",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-03-31"
     },
     {
       "source_system": "CNPq",
@@ -61,6 +69,14 @@
     },
     {
       "source_system": "CNPq",
+      "title": "Chamada CNPq/MIR Nº 22/2026 - Ciência e Tecnologia para Fortalecimento do Sistema Nacional de Promoção da Igualdade Racial",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-22-2026/chamada-publica-cnpq-N-22-2026",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-02-15"
+    },
+    {
+      "source_system": "CNPq",
       "title": "CHAMADA CNPq N° 38/2026 - CIÊNCIA, TECNOLOGIA E INOVAÇÃO PARA ENFRENTAMENTO AO FEMINICÍDIO E ÀS VIOLÊNCIAS DE GÊNERO CONTRA AS MULHERES NO BRASIL",
       "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026",
       "area": "Geral",
@@ -81,7 +97,15 @@
       "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/chamada-publica-cnpq-N-27-2026",
       "area": "Geral",
       "type": "Chamada Pública",
-      "date": "2027-02-01"
+      "date": "2027-03-03"
+    },
+    {
+      "source_system": "CNPq",
+      "title": "Chamada Pública MCTI/CNPq/ICISTE N° 40/2026",
+      "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-40-2026/chamada-publica-cnpq-N-40-2026",
+      "area": "Geral",
+      "type": "Chamada Pública",
+      "date": "2027-02-15"
     },
     {
       "source_system": "CNPq",
